@@ -55,3 +55,13 @@ PR 連結；MCP 連不上時回報實際錯誤訊息。
 
 ## 2026-12-27 順序調整（Wang 定案）
 先趕餐廳 Phase 4A（規格＋Design System 文件雛形），完成後建虛擬辦公室工作流模板：不做多層樓，重點是每位角色工作流程明確、工作流清楚；視覺樣式先在 Muse 虛擬辦公室測試建立，沒問題再複製到平台。趕在 2026-12-29 Antigravity 降免費版前，之後 Codex 接手。
+
+## 2026-12-29 補充：店家品牌與範例菜單（Wang 確認方向）
+
+朋友餐廳現為福隆 **TIKI EXPRESS**（原 TIKI Republik，2026-06 搬至貢寮興隆街 13-3 號，IG @tikirepublik，店長狗 Macho）。Wang 尚未去過新店，細節先照研究方向建立，做出來再跟店家討論調整。
+
+需求分析請一併讀 `docs/tiki-express-brand-menu.md`（同步自共享知識庫 wang-knowledge-base `projects/restaurant-tiki-express-brand-menu-draft.md`），重點：
+- Tiki／玻里尼西亞海島風 Design System 色票與三介面風格規則
+- 20 道 MVP 範例種子菜單（中英雙語、示範價格，非正式菜單）
+- 多出餐站路由（炸台／窯烤／爐台／吧台／甜點）、雙語、客製選項、標籤過敏原
+- 外帶野餐流程是否進 MVP、訂位寵物欄位、桌數與訂位規則後台可設定
