@@ -5,7 +5,7 @@
 
 ## 產品的 P0 紅線（缺一不可，SPEC／4A 規格 §4）
 
-1. **QR 不可猜**：每桌 ≥ 128-bit 亂數 token，資料庫只存 hash；清桌自動輪換、後台一鍵重發；失效回 401／410；依 IP＋token 節流（例：每分鐘 30 次）。
+1. **QR 不可猜**：每桌 ≥ 128-bit 亂數 token，資料庫只存 hash 或加密後的 token（只存 hash 的話，之後要重印 QR 就只能輪換 token，做法待 SA 決定）；清桌自動輪換、後台一鍵重發；失效回 401／410；依 IP＋token 節流（例：每分鐘 30 次）。
 2. **防重複下單**：前端 idempotencyKey＋送出鎖定；DB `UNIQUE (table_id, idempotency_key)`；重送回既有訂單。
 3. **廚房與後台要登入**：伺服器端 session（HTTP-only、Secure、SameSite=Lax）；密碼用 Argon2id 或 bcrypt；5 分鐘失敗 5 次暫時鎖定。
 4. **Realtime 補單**：`order_events` 遞增序號、重連與切回前景補拉、保底輪詢，0 漏單。
@@ -36,7 +36,7 @@
 | 🟡 黃 | 開 PR、裝依賴、裝 skill／plugin／MCP、改資料模型、改規格、部署 preview | 先給建議與影響再放行；**本 repo 公開，公開內容相關的黃級只由 Wang 本人放行** |
 | 🔴 紅 | merge、直接 push 或 force push 主分支、改寫歷史、刪檔刪分支、正式部署、`.env` 與金鑰、改連接器或 repo 權限、branch protection、付費、對外發訊息 | 永遠由 Wang 本人 |
 
-權限表的「落實方式」：Claude 開發 session 用 Wang 授權的同一個 GitHub 存取，同 repo 內誰能寫哪個檔**僅靠規範**，以 PR review、branch protection 與 `dispatch-log.md` 補強。
+權限表（含「落實方式」欄，照實寫哪些是技術限制、哪些只靠規範）放在私人的共享知識庫，不放這個公開 repo。
 
 ## 金鑰
 
@@ -47,7 +47,7 @@
 ## 上線前檢查（照知識庫標準 §7）
 
 - [ ] 權限表完成（含落實方式）
-- [ ] 主分支已開 branch protection（目前 repo 只有 `main`，`develop`／`uat`／`prod` 待建）
+- [ ] 主要分支開 branch protection（禁止 force push、merge 需 Wang）
 - [ ] 資料流圖完成、訂位頁有蒐集告知
 - [ ] repo 與聊天室無金鑰；測試無真實個資
 - [ ] 客人輸入、備註、上傳的菜單照片都視為不可信輸入（防 XSS、檔案類型檢查）
